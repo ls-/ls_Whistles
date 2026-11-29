@@ -212,17 +212,17 @@ do
 			end
 		end
 
-		for i = GetNumLootItems() + 1, GetNumLootItems() + 8 do
-			dataProvider:Insert({
-				index = i,
-				type = Enum.LootSlotType.Money,
-				link = "",
-				name = GetMoneyString(123456),
-				icon = "Interface\\Icons\\INV_Misc_Coin_02",
-				quantity = 1,
-				quality =  Enum.ItemQuality.Common,
-			})
-		end
+		-- for i = GetNumLootItems() + 1, GetNumLootItems() + 8 do
+		-- 	dataProvider:Insert({
+		-- 		index = i,
+		-- 		type = Enum.LootSlotType.Money,
+		-- 		link = "",
+		-- 		name = GetMoneyString(123456),
+		-- 		icon = "Interface\\Icons\\INV_Misc_Coin_02",
+		-- 		quantity = 1,
+		-- 		quality =  Enum.ItemQuality.Common,
+		-- 	})
+		-- end
 
 		self.ScrollBox:SetDataProvider(dataProvider)
 
