@@ -214,7 +214,7 @@ D.profile = {
 		id = false,
 	},
 	widget_containers = {
-		enabled = true,
+		enabled = false,
 		layouts = {
 			["*"] = { -- layout
 				["UIWidgetTopCenterContainerFrame"] = {
