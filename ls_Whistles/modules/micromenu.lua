@@ -8,6 +8,7 @@ local hooksecurefunc = _G.hooksecurefunc
 local ipairs = _G.ipairs
 local m_abs = _G.math.abs
 local next = _G.next
+local t_count = _G.table.count
 local t_insert = _G.table.insert
 local t_sort = _G.table.sort
 local t_wipe = _G.table.wipe
@@ -340,6 +341,7 @@ do
 		[10] = _G["HANDSSLOT"],
 		[16] = _G["MAINHANDSLOT"],
 		[17] = _G["SECONDARYHANDSLOT"],
+		[18] = _G["RANGEDSLOT"],
 	}
 	local durabilities = {}
 	local minDurability = 100
@@ -348,7 +350,7 @@ do
 		button_proto.OnEnterOverride(self)
 
 		if self:IsEnabled() then
-			if #durabilities > 0 then
+			if t_count(durabilities) > 0 then
 				GameTooltip:AddLine(" ")
 				GameTooltip:AddLine(DURABILITY_COLON)
 
@@ -401,7 +403,6 @@ do
 		for i = 1, 17 do
 			if slots[i] then
 				local cur, max = GetInventoryItemDurability(i)
-
 				if cur then
 					cur = cur / max * 100
 
