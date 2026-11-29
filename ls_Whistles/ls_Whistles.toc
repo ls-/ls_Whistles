@@ -46,15 +46,15 @@ locales\zhTW.lua
 
 modules\actionbars.lua
 modules\backpack.lua
-modules\characterframe.lua
+modules\standard\characterframe.lua [AllowLoadGameType standard]
 modules\gamemenu.lua
-modules\inspectframe.lua
-modules\journeyframe.lua
+modules\standard\inspectframe.lua [AllowLoadGameType standard]
+modules\standard\journeyframe.lua [AllowLoadGameType standard]
 modules\lootframe.lua
 modules\mail.lua
 modules\micromenu.lua
-modules\suggestframe.lua
+modules\standard\suggestframe.lua [AllowLoadGameType standard]
 modules\tooltips.lua
-modules\widgetcontainers.lua
+modules\standard\widgetcontainers.lua [AllowLoadGameType standard]
 
 init.lua

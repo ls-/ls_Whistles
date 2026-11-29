@@ -334,18 +334,18 @@ function addon.ActionBars:Init()
 		local leftTexture = config.textures.left_cap
 		if leftTexture ~= "default" then
 			if leftTexture == "" then
-				endCaps.LeftEndCap:SetTexture(0)
+				endCaps.LeftEndCap.Texture:SetTexture(0)
 			else
-				endCaps.LeftEndCap:SetAtlas(leftTexture)
+				endCaps.LeftEndCap.Texture:SetAtlas(leftTexture)
 			end
 		end
 
 		local rightTexture = config.textures.right_cap
 		if rightTexture ~= "default" then
 			if rightTexture == "" then
-				endCaps.RightEndCap:SetTexture(0)
+				endCaps.RightEndCap.Texture:SetTexture(0)
 			else
-				endCaps.RightEndCap:SetAtlas(rightTexture)
+				endCaps.RightEndCap.Texture:SetAtlas(rightTexture)
 			end
 		end
 	end)

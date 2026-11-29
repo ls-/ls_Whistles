@@ -46,16 +46,19 @@ addon:RegisterEvent("ADDON_LOADED", function(arg1)
 
 	addon.ActionBars:Init()
 	addon.Backpack:Init()
-	addon.CharacterFrame:Init()
 	addon.GameMenu:Init()
-	addon.InspectFrame:Init()
-	addon.JourneyFrame:Init()
 	addon.LootFrame:Init()
 	addon.Mail:Init()
 	addon.MicroMenu:Init()
-	addon.SuggestFrame:Init()
 	addon.Tooltips:Init()
-	addon.WidgetContainers:Init()
+
+	if addon.GAMEVERSION.Standard then
+		addon.CharacterFrame:Init()
+		addon.InspectFrame:Init()
+		addon.JourneyFrame:Init()
+		addon.SuggestFrame:Init()
+		addon.WidgetContainers:Init()
+	end
 
 	addon:CreateImportExport()
 	addon:CreateBlizzConfig()

@@ -359,7 +359,7 @@ do
 		frame.accept:SetScript("OnClick", ReloadUI)
 
 		frame.cancel:Show()
-		frame.cancel:SetText(_G.LATER)
+		frame.cancel:SetText(_G.CLASS_TRIAL_THANKS_DIALOG_CLOSE_BUTTON)
 		frame.cancel:SetScript("OnClick", function()
 			frame:Hide()
 			frame.accept:SetScript("OnClick", nil)
