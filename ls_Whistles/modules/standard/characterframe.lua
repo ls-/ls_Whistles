@@ -296,7 +296,6 @@ function addon.CharacterFrame:Init()
 		CharacterModelScene.BackgroundOverlay,
 		CharacterModelScene.BackgroundTopLeft,
 		CharacterModelScene.BackgroundTopRight,
-		CharacterStatsPane.ClassBackground,
 		PaperDollInnerBorderBottom,
 		PaperDollInnerBorderBottom2,
 		PaperDollInnerBorderBottomLeft,
@@ -310,6 +309,8 @@ function addon.CharacterFrame:Init()
 		texture:SetTexture(0)
 		texture:Hide()
 	end
+
+	CharacterStatsPane.ClassBackground:SetPoint("BOTTOMRIGHT", 0, 0)
 
 	PaperDollFrame.TitleManagerPane:SetSize(0, 0)
 	PaperDollFrame.TitleManagerPane:SetPoint("TOPLEFT", CharacterFrame.InsetRight, "TOPLEFT", 3, -2)
@@ -342,6 +343,14 @@ function addon.CharacterFrame:Init()
 	PaperDollFrame.EquipmentManagerPane.ScrollBar:ClearAllPoints()
 	PaperDollFrame.EquipmentManagerPane.ScrollBar:SetPoint("TOPRIGHT", CharacterFrame.InsetRight, "TOPRIGHT", -10, -8)
 	PaperDollFrame.EquipmentManagerPane.ScrollBar:SetPoint("BOTTOMRIGHT", CharacterFrame.InsetRight, "BOTTOMRIGHT", -10, 6)
+
+	hooksecurefunc("PaperDollFrame_ShowSidebar", function()
+		CharacterModelScene.BackgroundBotLeft:Hide()
+		CharacterModelScene.BackgroundBotRight:Hide()
+		CharacterModelScene.BackgroundOverlay:Hide()
+		CharacterModelScene.BackgroundTopLeft:Hide()
+		CharacterModelScene.BackgroundTopRight:Hide()
+	end)
 
 	hooksecurefunc("PaperDollEquipmentManagerPane_InitButton", function(button)
 		button.BgTop:Hide()

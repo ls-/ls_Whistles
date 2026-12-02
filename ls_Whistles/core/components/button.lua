@@ -52,6 +52,12 @@ local function setIcon(button, texture, l, r, t, b)
 	return icon
 end
 
+local function setIconTexCoordHook(self, l, r, t, b)
+	if l == 0 and r == 1 then
+		self:SetTexCoord(0.0625, 0.9375, 0.0625, 0.9375)
+	end
+end
+
 local function setNormalAtlasTextureHook(self, texture)
 	if texture and texture ~= 0 then
 		self:SetNormalTexture(0)
@@ -118,6 +124,7 @@ do
 		local icon = button.icon
 		if icon then
 			setIcon(icon)
+			hooksecurefunc(icon, "SetTexCoord", setIconTexCoordHook)
 		end
 
 		local normalTexture = button.GetNormalTexture and button:GetNormalTexture()
@@ -126,6 +133,7 @@ do
 			hooksecurefunc(button, "SetNormalTexture", setNormalAtlasTextureHook)
 			hooksecurefunc(button, "SetNormalAtlas", setNormalAtlasTextureHook)
 		end
+
 		local pushedTexture = button.GetPushedTexture and button:GetPushedTexture()
 		if pushedTexture then
 			setPushedTexture(button)
@@ -134,6 +142,11 @@ do
 		local highlightTexture = button.GetHighlightTexture and button:GetHighlightTexture()
 		if highlightTexture then
 			setHighlightTexture(button)
+		end
+
+		local borderFrame = button.BorderFrame
+		if borderFrame then
+			borderFrame:Hide()
 		end
 
 		local border = button:CreateTexture(nil, "BORDER")

@@ -172,7 +172,7 @@ function addon.SuggestFrame:Init()
 				button:SetScript("OnLeave", button.OnLeave)
 				button:SetScript("OnHide", button.OnLeave)
 
-				local widget = CreateFrame("Button", nil, button, "LSWishlistMouseMotionPropagator")
+				local widget = CreateFrame("Button", nil, button, "InsecureMouseMotionPropagatorTemplate")
 				widget:SetSize(166, 64) -- 178, 80
 				widget:SetPoint("CENTER", 0, 0)
 				widget:EnableMouse(false)

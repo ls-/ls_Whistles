@@ -14,7 +14,7 @@ local ELEMENT_SIZE = 37
 local NUM_COLUMNS = 4
 local SPACING = 5
 local HORIZ_PADDING = 9
-local VERT_PADDING = 6
+local VERT_PADDING = 7
 
 local loot_button_proto = {}
 do
@@ -212,6 +212,18 @@ do
 			end
 		end
 
+		-- for i = GetNumLootItems() + 1, GetNumLootItems() + 8 do
+		-- 	dataProvider:Insert({
+		-- 		index = i,
+		-- 		type = Enum.LootSlotType.Money,
+		-- 		link = "",
+		-- 		name = GetMoneyString(123456),
+		-- 		icon = "Interface\\Icons\\INV_Misc_Coin_02",
+		-- 		quantity = 1,
+		-- 		quality =  Enum.ItemQuality.Common,
+		-- 	})
+		-- end
+
 		self.ScrollBox:SetDataProvider(dataProvider)
 
 		if GetCVarBool("lootUnderMouse") then
@@ -282,8 +294,7 @@ do
 	end
 
 	function frame_proto:CalculateElementsHeight()
-		local offset = 8 -- ScrollingFlatPanelMixin.Resize adds extra 20px padding, compensate for it
-		return ScrollUtil.CalculateScrollBoxElementExtent(m_floor(self.ScrollBox:GetDataProviderSize() / NUM_COLUMNS + 0.9), ELEMENT_SIZE, SPACING) - offset
+		return ScrollUtil.CalculateScrollBoxElementExtent(m_floor(self.ScrollBox:GetDataProviderSize() / NUM_COLUMNS + 0.9), ELEMENT_SIZE, SPACING)
 	end
 end
 

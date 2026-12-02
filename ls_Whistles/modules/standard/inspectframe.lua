@@ -262,7 +262,7 @@ function addon.InspectFrame:Init()
 
 		hooksecurefunc("InspectPaperDollItemSlotButton_Update", updateSlot)
 
-		hooksecurefunc("InspectPaperDollFrame_SetLevel", function()
+		hooksecurefunc(InspectPaperDollFrame, "SetLevel", function()
 			averageItemLevelText:SetFormattedText(_G.DUNGEON_SCORE_LINK_ITEM_LEVEL, C_PaperDollInfo.GetInspectItemLevel(InspectFrame.unit))
 		end)
 	end)
