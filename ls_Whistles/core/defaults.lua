@@ -163,6 +163,8 @@ D.profile = {
 			-- },
 			-- talent = {
 			-- },
+			-- legacy = {
+			-- },
 			-- achievement = {
 			-- },
 			quest = {
@@ -250,3 +252,18 @@ D.profile = {
 		},
 	},
 }
+
+if addon.GAMEVERSION.Forever then
+	D.profile.character_frame = nil
+	D.profile.inspect_frame = nil
+	D.profile.journey_frame = nil
+	D.profile.suggest_frame = nil
+	D.profile.widget_containers = nil
+
+	D.profile.micro_menu.buttons.quest = nil
+	D.profile.micro_menu.buttons.lfd = nil
+
+	D.profile.layouts["*"].widget_containers = nil
+
+	D.profile.layouts["*"].micro_menu.background = true
+end
