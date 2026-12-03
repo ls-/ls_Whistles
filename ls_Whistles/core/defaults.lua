@@ -110,29 +110,6 @@ D.profile = {
 		},
 		cast_vfx = true,
 		short_hotkey = false,
-		layouts = {
-			["*"] = { -- layout
-				["**"] = { -- bar
-					hotkey = true,
-					macro = true,
-					fade = {
-						enabled = false,
-						combat = false,
-						target = false,
-						min_alpha = 0.25,
-					},
-				},
-				["MainActionBar"] = {
-					textures = {
-						left_cap = "default", -- "", "ui-hud-actionbar-gryphon-left", "ui-hud-actionbar-wyvern-left"
-						right_cap = "default", -- "", "ui-hud-actionbar-gryphon-right", "ui-hud-actionbar-wyvern-right"
-					}
-				},
-				["ExtraAbilityContainer"] = { -- zone and extra
-					textures = true,
-				},
-			},
-		},
 	},
 	character_frame = {
 		enabled = false,
@@ -211,29 +188,9 @@ D.profile = {
 			-- help = {
 			-- },
 		},
-		layouts = {
-			["*"] = { -- layout
-				fade = {
-					enabled = false,
-					combat = false,
-					target = false,
-					min_alpha = 0.25,
-				},
-			},
-		},
 	},
 	backpack = {
 		enabled = false,
-		layouts = {
-			["*"] = { -- layout
-				fade = {
-					enabled = false,
-					combat = false,
-					target = false,
-					min_alpha = 0.25,
-				},
-			},
-		},
 	},
 	suggest_frame = {
 		enabled = false,
@@ -245,13 +202,6 @@ D.profile = {
 	},
 	widget_containers = {
 		enabled = false,
-		layouts = {
-			["*"] = { -- layout
-				["UIWidgetTopCenterContainerFrame"] = {
-					point = {point = "TOP", x = 0, y = -15},
-				},
-			},
-		},
 	},
 	layouts = {
 		["*"] = {
