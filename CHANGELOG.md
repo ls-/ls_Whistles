@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## Version 120107.02
+
+- Added support for WoW Forever.
+
+### Menu
+
+- [Forever] Added an option to hide the background texture.
+
+NOTE: I didn't include the character or inspect frames because WoW Forever is rather simple, no upgrades, no gems, ilvl
+doesn't matter that much. Only enchants.
+
 ## Version 120107.01
 
 - Added 12.1.7 support.

@@ -949,6 +949,8 @@ do
 									confirm = confirmReset,
 									func = function()
 										copySettings(D.profile.micro_menu.buttons, C.db.profile.micro_menu.buttons)
+
+										addon.MicroMenu:UpdateButtons()
 									end,
 								},
 								spacer_1 = createSpacer(inc(3)),
@@ -1091,6 +1093,15 @@ do
 			},
 		}
 
+		if addon.GAMEVERSION.Forever then
+			C.options.args.micro_menu.args.tooltips.args.quest = nil
+			C.options.args.micro_menu.args.tooltips.args.lfd = nil
+			C.options.args.widget_containers = nil
+			C.options.args.adventure_guide = nil
+			C.options.args.character_frame = nil
+			C.options.args.inspect_frame = nil
+		end
+
 		LibStub("AceConfig-3.0"):RegisterOptionsTable(addonName, C.options)
 
 		C.options.args.profiles = LibStub("AceDBOptions-3.0"):GetOptionsTable(C.db, true)
@@ -1119,6 +1130,10 @@ do
 		}
 
 		ACD:AddToBlizOptions(addonName, C.options.args.profiles.name, addon:GetBlizzCategory():GetID(), "profiles")
+
+		C.options.args.layouts = addon.LayoutManager:GetOptionsTable(200)
+
+		ACD:AddToBlizOptions(addonName, C.options.args.layouts.name, addon:GetBlizzCategory():GetID(), "layouts")
 
 		local canShowPopup = true
 

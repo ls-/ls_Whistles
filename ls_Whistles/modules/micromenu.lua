@@ -41,6 +41,14 @@ local BUTTONS = {
 			UPDATE_BATTLEFIELD_STATUS = true,
 		},
 	},
+	LegacyMicroButton = {
+		id = "legacy",
+		events = {
+			ACHIEVEMENT_EARNED = true,
+			MAJOR_FACTION_RENOWN_LEVEL_CHANGED = true,
+			TRAIT_TREE_CURRENCY_INFO_UPDATED = true,
+		},
+	},
 	AchievementMicroButton = {
 		id = "achievement",
 		events = {
@@ -205,10 +213,17 @@ local function createButtonIndicator(button, indicator)
 	indicator:SetTexCoord(0, 1, 0, 0.5)
 	indicator:SetTexelSnappingBias(0)
 	indicator:SetSnapToPixelGrid(false)
-	indicator:SetDrawLayer("BACKGROUND", -1)
 	indicator:ClearAllPoints()
-	indicator:SetPoint("BOTTOMLEFT", 5, 4)
-	indicator:SetPoint("TOPRIGHT", button, "BOTTOMRIGHT", -4, 6)
+
+	if addon.GAMEVERSION.Forever then
+		indicator:SetDrawLayer("OVERLAY", 2)
+		indicator:SetPoint("BOTTOMLEFT", 4, 6)
+		indicator:SetPoint("TOPRIGHT", button, "BOTTOMRIGHT", -5, 8)
+	else
+		indicator:SetDrawLayer("BACKGROUND", -1)
+		indicator:SetPoint("BOTTOMLEFT", 5, 4)
+		indicator:SetPoint("TOPRIGHT", button, "BOTTOMRIGHT", -4, 6)
+	end
 
 	return indicator
 end
@@ -242,7 +257,7 @@ local function updateDisabledTexture(button)
 end
 
 local function setNormalHook(button)
-	if button.Indicator then
+	if button.Indicator and not addon.GAMEVERSION.Forever then
 		button.Indicator:SetPoint("BOTTOMLEFT", 5, 4)
 		button.Indicator:SetPoint("TOPRIGHT", button, "BOTTOMRIGHT", -4, 6)
 	end
@@ -257,7 +272,7 @@ local function setNormalHook(button)
 end
 
 local function setPushedHook(button)
-	if button.Indicator then
+	if button.Indicator and not addon.GAMEVERSION.Forever then
 		button.Indicator:SetPoint("BOTTOMLEFT", 6, 3)
 		button.Indicator:SetPoint("TOPRIGHT", button, "BOTTOMRIGHT", -3, 5)
 	end
@@ -940,6 +955,7 @@ function addon.MicroMenu:Init()
 			button.Indicator = createButtonIndicator(button)
 		-- elseif data.id == "spellbook" then
 		-- elseif data.id == "talent" then
+		-- elseif data.id == "legacy" then
 		-- elseif data.id == "achievement" then
 		elseif data.id == "quest" then
 			Mixin(button, quest_button_proto)
@@ -978,129 +994,155 @@ function addon.MicroMenu:Init()
 
 	local function layoutCallback(layoutName)
 		-- AceDB takes care of layout table duplication
-		local layout = C.db.profile.micro_menu.layouts[layoutName]
+		local layout = C.db.profile.layouts[layoutName].micro_menu
 
+		addon.MicroMenu:UpdateBackground()
 		addon.MicroMenu:UpdateFading()
 	end
 
 	function addon.MicroMenu:UpdateLayoutSettings()
-		layoutCallback(LEM:GetActiveLayoutName())
+		layoutCallback(addon:GetActiveLayoutName())
 	end
 
 	LEM:RegisterCallback("layout", layoutCallback)
 
-	LEM:AddSystemSettings(Enum.EditModeSystem.MicroMenu, {
-		{
-			name = L["FADING"],
-			kind = LEM.SettingType.Divider,
-			hidden = function()
-				return not C.db.global.settings.micro_menu.fade
-			end,
-		},
-		{
-			name = _G.ENABLE,
+	local systemSettings = {}
+
+	if addon.GAMEVERSION.Forever then
+		t_insert(systemSettings, {
+			name = _G.HUD_EDIT_MODE_SETTING_DAMAGE_METER_BACKGROUND,
 			kind = LEM.SettingType.Checkbox,
-			hidden = function()
-				return not C.db.global.settings.micro_menu.fade
-			end,
-			default = D.profile.micro_menu.layouts["*"].fade.enabled,
+			default = D.profile.layouts["*"].micro_menu.background,
 			get = function(layoutName)
-				return C.db.profile.micro_menu.layouts[layoutName].fade.enabled
+				return C.db.profile.layouts[layoutName].micro_menu.background
 			end,
 			set = function(layoutName, value)
-				if C.db.profile.micro_menu.layouts[layoutName].fade.enabled ~= value then
-					C.db.profile.micro_menu.layouts[layoutName].fade.enabled = value
+				if C.db.profile.layouts[layoutName].micro_menu.background ~= value then
+					C.db.profile.layouts[layoutName].micro_menu.background = value
 
-					addon.MicroMenu:UpdateFading()
+					addon.MicroMenu:UpdateBackground()
 				end
 			end,
-		},
-		{
-			name = _G.COMBAT,
-			desc = L["FADING_COMBAT_DESC"],
-			kind = LEM.SettingType.Checkbox,
-			hidden = function()
-				return not C.db.global.settings.micro_menu.fade
-			end,
-			disabled = function(layoutName)
-				return not C.db.profile.micro_menu.layouts[layoutName].fade.enabled
-			end,
-			default = D.profile.micro_menu.layouts["*"].fade.combat,
-			get = function(layoutName)
-				return C.db.profile.micro_menu.layouts[layoutName].fade.combat
-			end,
-			set = function(layoutName, value)
-				if C.db.profile.micro_menu.layouts[layoutName].fade.combat ~= value then
-					C.db.profile.micro_menu.layouts[layoutName].fade.combat = value
+		})
+	end
 
-					addon.MicroMenu:UpdateFading()
-				end
-			end,
-		},
-		{
-			name = _G.TARGET,
-			desc = L["FADING_TARGET_DESC"],
-			kind = LEM.SettingType.Checkbox,
-			hidden = function()
-				return not C.db.global.settings.micro_menu.fade
-			end,
-			disabled = function(layoutName)
-				return not C.db.profile.micro_menu.layouts[layoutName].fade.enabled
-			end,
-			default = D.profile.micro_menu.layouts["*"].fade.target,
-			get = function(layoutName)
-				return C.db.profile.micro_menu.layouts[layoutName].fade.target
-			end,
-			set = function(layoutName, value)
-				if C.db.profile.micro_menu.layouts[layoutName].fade.target ~= value then
-					C.db.profile.micro_menu.layouts[layoutName].fade.target = value
-
-					addon.MicroMenu:UpdateFading()
-				end
-			end,
-		},
-		{
-			name = L["MIN_ALPHA"],
-			kind = LEM.SettingType.Slider,
-			hidden = function()
-				return not C.db.global.settings.micro_menu.fade
-			end,
-			disabled = function(layoutName)
-				return not C.db.profile.micro_menu.layouts[layoutName].fade.enabled
-			end,
-			default = D.profile.micro_menu.layouts["*"].fade.min_alpha,
-			get = function(layoutName)
-				return C.db.profile.micro_menu.layouts[layoutName].fade.min_alpha
-			end,
-			set = function(layoutName, value)
-				if C.db.profile.micro_menu.layouts[layoutName].fade.min_alpha ~= value then
-					C.db.profile.micro_menu.layouts[layoutName].fade.min_alpha = value
-
-					addon.MicroMenu:UpdateFading()
-				end
-			end,
-			formatter = function(value)
-				return _G.PERCENTAGE_STRING:format(value * 100)
-			end,
-			minValue = 0,
-			maxValue = 1,
-			valueStep = 0.05,
-		},
-		{
-			name = "DNT Fade Settings Expander",
-			kind = LEM.SettingType.Expander,
-			expandedLabel = L["COLLAPSE_OPTIONS"],
-			collapsedLabel = L["FADING"],
-			appendArrow = true,
-			default = D.global.settings["**"].fade,
-			get = function()
-				return C.db.global.settings.micro_menu.fade
-			end,
-			set = function(_, value)
-				C.db.global.settings.micro_menu.fade = value
-			end,
-		},
+	t_insert(systemSettings, {
+		name = L["FADING"],
+		kind = LEM.SettingType.Divider,
+		hidden = function()
+			return not C.db.global.settings.micro_menu.fade
+		end,
 	})
+
+	t_insert(systemSettings, {
+		name = _G.ENABLE,
+		kind = LEM.SettingType.Checkbox,
+		hidden = function()
+			return not C.db.global.settings.micro_menu.fade
+		end,
+		default = D.profile.layouts["*"].micro_menu.fade.enabled,
+		get = function(layoutName)
+			return C.db.profile.layouts[layoutName].micro_menu.fade.enabled
+		end,
+		set = function(layoutName, value)
+			if C.db.profile.layouts[layoutName].micro_menu.fade.enabled ~= value then
+				C.db.profile.layouts[layoutName].micro_menu.fade.enabled = value
+
+				addon.MicroMenu:UpdateFading()
+			end
+		end,
+	})
+
+	t_insert(systemSettings, {
+		name = _G.COMBAT,
+		desc = L["FADING_COMBAT_DESC"],
+		kind = LEM.SettingType.Checkbox,
+		hidden = function()
+			return not C.db.global.settings.micro_menu.fade
+		end,
+		disabled = function(layoutName)
+			return not C.db.profile.layouts[layoutName].micro_menu.fade.enabled
+		end,
+		default = D.profile.layouts["*"].micro_menu.fade.combat,
+		get = function(layoutName)
+			return C.db.profile.layouts[layoutName].micro_menu.fade.combat
+		end,
+		set = function(layoutName, value)
+			if C.db.profile.layouts[layoutName].micro_menu.fade.combat ~= value then
+				C.db.profile.layouts[layoutName].micro_menu.fade.combat = value
+
+				addon.MicroMenu:UpdateFading()
+			end
+		end,
+	})
+
+	t_insert(systemSettings, {
+		name = _G.TARGET,
+		desc = L["FADING_TARGET_DESC"],
+		kind = LEM.SettingType.Checkbox,
+		hidden = function()
+			return not C.db.global.settings.micro_menu.fade
+		end,
+		disabled = function(layoutName)
+			return not C.db.profile.layouts[layoutName].micro_menu.fade.enabled
+		end,
+		default = D.profile.layouts["*"].micro_menu.fade.target,
+		get = function(layoutName)
+			return C.db.profile.layouts[layoutName].micro_menu.fade.target
+		end,
+		set = function(layoutName, value)
+			if C.db.profile.layouts[layoutName].micro_menu.fade.target ~= value then
+				C.db.profile.layouts[layoutName].micro_menu.fade.target = value
+
+				addon.MicroMenu:UpdateFading()
+			end
+		end,
+	})
+
+	t_insert(systemSettings, {
+		name = L["MIN_ALPHA"],
+		kind = LEM.SettingType.Slider,
+		hidden = function()
+			return not C.db.global.settings.micro_menu.fade
+		end,
+		disabled = function(layoutName)
+			return not C.db.profile.layouts[layoutName].micro_menu.fade.enabled
+		end,
+		default = D.profile.layouts["*"].micro_menu.fade.min_alpha,
+		get = function(layoutName)
+			return C.db.profile.layouts[layoutName].micro_menu.fade.min_alpha
+		end,
+		set = function(layoutName, value)
+			if C.db.profile.layouts[layoutName].micro_menu.fade.min_alpha ~= value then
+				C.db.profile.layouts[layoutName].micro_menu.fade.min_alpha = value
+
+				addon.MicroMenu:UpdateFading()
+			end
+		end,
+		formatter = function(value)
+			return _G.PERCENTAGE_STRING:format(value * 100)
+		end,
+		minValue = 0,
+		maxValue = 1,
+		valueStep = 0.05,
+	})
+
+	t_insert(systemSettings, {
+		name = "DNT Fade Settings Expander",
+		kind = LEM.SettingType.Expander,
+		expandedLabel = L["COLLAPSE_OPTIONS"],
+		collapsedLabel = L["FADING"],
+		appendArrow = true,
+		default = D.global.settings["**"].fade,
+		get = function()
+			return C.db.global.settings.micro_menu.fade
+		end,
+		set = function(_, value)
+			C.db.global.settings.micro_menu.fade = value
+		end,
+	})
+
+	LEM:AddSystemSettings(Enum.EditModeSystem.MicroMenu, systemSettings)
 
 	isInit = true
 end
@@ -1116,8 +1158,17 @@ function addon.MicroMenu:UpdateButton(id)
 	end
 end
 
+function addon.MicroMenu:UpdateButtons()
+	for name in next, BUTTONS do
+		local button = _G[name]
+		if button then
+			button:Update()
+		end
+	end
+end
+
 function addon.MicroMenu:UpdateFading()
-	local config = addon:GetMicroMenuLayout()
+	local config = addon:GetMicroMenuConfig()
 	if config.fade.enabled then
 		if config.fade.combat then
 			addon.Fader:WatchCombat(MicroMenu, config.fade.min_alpha)
@@ -1143,4 +1194,16 @@ end
 
 -- a stub
 function addon.MicroMenu:UpdateLayoutSettings()
+end
+-- another stub
+function addon.MicroMenu:UpdateBackground()
+end
+
+if addon.GAMEVERSION.Forever then
+	function addon.MicroMenu:UpdateBackground()
+		local config = addon:GetMicroMenuConfig()
+
+		MicroMenu.BackgroundArt:SetShown(config.background)
+		MicroMenu.BorderArt:SetShown(config.background)
+	end
 end
