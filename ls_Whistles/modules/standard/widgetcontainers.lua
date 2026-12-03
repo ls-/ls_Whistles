@@ -23,16 +23,16 @@ function addon.WidgetContainers:Init()
 	UIWidgetTopCenterContainerFrame:SetSize(128, 16)
 
 	local function onPositionChanged(_, layoutName, point, x, y)
-		C.db.profile.widget_containers.layouts[layoutName].UIWidgetTopCenterContainerFrame.point.point = point
-		C.db.profile.widget_containers.layouts[layoutName].UIWidgetTopCenterContainerFrame.point.x = x
-		C.db.profile.widget_containers.layouts[layoutName].UIWidgetTopCenterContainerFrame.point.y = y
+		C.db.profile.layouts[layoutName].widget_containers.UIWidgetTopCenterContainerFrame.point.point = point
+		C.db.profile.layouts[layoutName].widget_containers.UIWidgetTopCenterContainerFrame.point.x = x
+		C.db.profile.layouts[layoutName].widget_containers.UIWidgetTopCenterContainerFrame.point.y = y
 	end
 
-	LEM:AddFrame(UIWidgetTopCenterContainerFrame, onPositionChanged, D.profile.widget_containers.layouts["*"].UIWidgetTopCenterContainerFrame.point, "UIWidgetTopCenterContainerFrame")
+	LEM:AddFrame(UIWidgetTopCenterContainerFrame, onPositionChanged, D.profile.layouts["*"].widget_containers.UIWidgetTopCenterContainerFrame.point, "UIWidgetTopCenterContainerFrame")
 
 	local function layoutCallback(layoutName)
 		-- AceDB takes care of layout table duplication
-		local layout = C.db.profile.widget_containers.layouts[layoutName]
+		local layout = C.db.profile.layouts[layoutName].widget_containers
 
 		UIWidgetTopCenterContainerFrame:ClearAllPoints()
 		UIWidgetTopCenterContainerFrame:SetPoint(layout.UIWidgetTopCenterContainerFrame.point.point, layout.UIWidgetTopCenterContainerFrame.point.x, layout.UIWidgetTopCenterContainerFrame.point.y)
@@ -43,20 +43,4 @@ function addon.WidgetContainers:Init()
 	end
 
 	LEM:RegisterCallback("layout", layoutCallback)
-
-	LEM:RegisterCallback("create", function(newLayoutName, _, sourceLayoutName)
-		if sourceLayoutName then
-			addon:CopyTable(C.db.profile.widget_containers.layouts[sourceLayoutName], C.db.profile.widget_containers.layouts[newLayoutName])
-		end
-	end)
-
-	LEM:RegisterCallback("delete", function(oldLayoutName)
-		C.db.profile.widget_containers.layouts[oldLayoutName] = nil
-	end)
-
-	LEM:RegisterCallback("rename", function(oldLayoutName, newLayoutName)
-		addon:CopyTable(C.db.profile.widget_containers.layouts[oldLayoutName], C.db.profile.widget_containers.layouts[newLayoutName])
-
-		C.db.profile.widget_containers.layouts[oldLayoutName] = nil
-	end)
 end

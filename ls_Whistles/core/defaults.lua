@@ -3,30 +3,60 @@ local C, D, L, LEM = addon.C, addon.D, addon.L, addon.LibEditMode
 
 -- Lua
 local _G = getfenv(0)
+local next = _G.next
 
 -- Mine
-function addon:GetActionBarLayout()
-	return C.db.profile.actionbars.layouts[LEM:GetActiveLayoutName() or "Modern"]
+do
+	local DEFAULT_PRESET
+	local defaultIndex = 0
+
+	if C_EditMode.GetEditModeDefaultLayout then
+		defaultIndex = C_EditMode.GetEditModeDefaultLayout()
+	elseif Constants.EditModeLayoutConsts then
+		defaultIndex = Constants.EditModeLayoutConsts.EditModeDefaultLayout
+	end
+
+	for k, v in next, Enum.EditModePresetLayouts do
+		if v == defaultIndex then
+			DEFAULT_PRESET = k
+		end
+	end
+
+	function addon:GetActiveLayoutName()
+		return LEM:GetActiveLayoutName() or DEFAULT_PRESET
+	end
 end
+
+LEM:RegisterCallback("create", function(newLayoutName, _, sourceLayoutName)
+	if sourceLayoutName then
+		addon:CopyTable(C.db.profile.layouts[sourceLayoutName], C.db.profile.layouts[newLayoutName])
+	end
+end)
+
+LEM:RegisterCallback("delete", function(oldLayoutName)
+	C.db.profile.layouts[oldLayoutName] = nil
+end)
+
+LEM:RegisterCallback("rename", function(oldLayoutName, newLayoutName)
+	addon:CopyTable(C.db.profile.layouts[oldLayoutName], C.db.profile.layouts[newLayoutName])
+
+	C.db.profile.layouts[oldLayoutName] = nil
+end)
 
 function addon:GetActionBarConfigForBar(name)
-	return C.db.profile.actionbars.layouts[LEM:GetActiveLayoutName() or "Modern"][name]
+	return C.db.profile.layouts[addon:GetActiveLayoutName()].actionbars[name]
 end
 
-function addon:GetDefaultActionBarLayout()
-	return D.profile.actionbars.layouts["*"]
+function addon:GetMicroMenuConfig()
+	return C.db.profile.layouts[addon:GetActiveLayoutName()].micro_menu
 end
 
-function addon:GetMicroMenuLayout()
-	return C.db.profile.micro_menu.layouts[LEM:GetActiveLayoutName() or "Modern"]
+function addon:GetBackpackConfig()
+	return C.db.profile.layouts[addon:GetActiveLayoutName()].backpack
 end
 
-function addon:GetBackpackLayout()
-	return C.db.profile.backpack.layouts[LEM:GetActiveLayoutName() or "Modern"]
-end
-
-function addon:GetWidgetContainersLayout()
-	return C.db.profile.widget_containers.layouts[LEM:GetActiveLayoutName() or "Modern"]
+function addon:GetWidgetContainersConfig()
+	return C.db.profile.layouts[addon:GetActiveLayoutName()].widget_containers
 end
 
 local function rgb(...)
@@ -217,6 +247,52 @@ D.profile = {
 		enabled = false,
 		layouts = {
 			["*"] = { -- layout
+				["UIWidgetTopCenterContainerFrame"] = {
+					point = {point = "TOP", x = 0, y = -15},
+				},
+			},
+		},
+	},
+	layouts = {
+		["*"] = {
+			actionbars = {
+				["**"] = { -- bar
+					hotkey = true,
+					macro = true,
+					fade = {
+						enabled = false,
+						combat = false,
+						target = false,
+						min_alpha = 0.25,
+					},
+				},
+				["MainActionBar"] = {
+					textures = {
+						left_cap = "default", -- "", "ui-hud-actionbar-gryphon-left", "ui-hud-actionbar-wyvern-left"
+						right_cap = "default", -- "", "ui-hud-actionbar-gryphon-right", "ui-hud-actionbar-wyvern-right"
+					}
+				},
+				["ExtraAbilityContainer"] = { -- zone and extra
+					textures = true,
+				},
+			},
+			micro_menu = {
+				fade = {
+					enabled = false,
+					combat = false,
+					target = false,
+					min_alpha = 0.25,
+				},
+			},
+			backpack = {
+				fade = {
+					enabled = false,
+					combat = false,
+					target = false,
+					min_alpha = 0.25,
+				},
+			},
+			widget_containers = {
 				["UIWidgetTopCenterContainerFrame"] = {
 					point = {point = "TOP", x = 0, y = -15},
 				},

@@ -1120,6 +1120,10 @@ do
 
 		ACD:AddToBlizOptions(addonName, C.options.args.profiles.name, addon:GetBlizzCategory():GetID(), "profiles")
 
+		C.options.args.layouts = addon.LayoutManager:GetOptionsTable(200)
+
+		ACD:AddToBlizOptions(addonName, C.options.args.layouts.name, addon:GetBlizzCategory():GetID(), "layouts")
+
 		local canShowPopup = true
 
 		SettingsPanel:HookScript("OnHide", function()

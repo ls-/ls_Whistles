@@ -395,30 +395,29 @@ do
 
 			t_insert(frame.Panels, panel)
 
-			-- local function getExportMode(mode)
-			-- 	return mode == exportMode
-			-- end
+			local function getExportMode(mode)
+				return mode == exportMode
+			end
 
-			-- local function setExportMode(mode)
-			-- 	exportMode = mode
+			local function setExportMode(mode)
+				exportMode = mode
 
-			-- 	cachedString = addon:Export(exportMode)
+				cachedString = addon:Export(exportMode)
 
-			-- 	panel.ScrollFrame.EditBox:SetText(cachedString or "")
-			-- 	panel.ScrollFrame.EditBox:SetFocus()
-			-- end
+				panel.ScrollFrame.EditBox:SetText(cachedString or "")
+				panel.ScrollFrame.EditBox:SetFocus()
+			end
 
-			-- local dropdown = CreateFrame("DropdownButton", nil, panel, "WowStyle1DropdownTemplate")
-			-- dropdown:SetPoint("TOPRIGHT", -6, -4)
-			-- dropdown:SetWidth(256)
-			-- dropdown:SetupMenu(function(_, rootDescription)
-			-- 	rootDescription:CreateRadio(L["PROFILE_AND_LAYOUT"], getExportMode, setExportMode, "profile")
-			-- 	rootDescription:CreateRadio(L["LAYOUT"], getExportMode, setExportMode, "layout")
-			-- end)
+			local dropdown = CreateFrame("DropdownButton", nil, panel, "WowStyle1DropdownTemplate")
+			dropdown:SetPoint("TOPRIGHT", -6, -4)
+			dropdown:SetWidth(256)
+			dropdown:SetupMenu(function(_, rootDescription)
+				rootDescription:CreateRadio(L["PROFILE_AND_LAYOUT"], getExportMode, setExportMode, "profile")
+				rootDescription:CreateRadio(L["LAYOUT"], getExportMode, setExportMode, "layout")
+			end)
 
 			local scrollFrame = CreateFrame("ScrollFrame", nil, panel, "InputScrollFrameTemplate")
-			scrollFrame:SetPoint("TOP", 0, -8)
-			-- scrollFrame:SetPoint("TOP", dropdown, "BOTTOM", 0, -8)
+			scrollFrame:SetPoint("TOP", dropdown, "BOTTOM", 0, -8)
 			scrollFrame:SetPoint("LEFT", 11, 0)
 			scrollFrame:SetPoint("BOTTOMRIGHT", -10, 8)
 			panel.ScrollFrame = scrollFrame
@@ -469,7 +468,7 @@ do
 				scrollBarBG:SetPoint("TOPLEFT", 3, -3)
 				scrollBarBG:SetPoint("BOTTOMRIGHT", 0, 3)
 			elseif addon.GAMEVERSION.Forever then
-				-- dropdown:SetPoint("TOPRIGHT", -8, -4)
+				dropdown:SetPoint("TOPRIGHT", -8, -4)
 
 				scrollFrame:SetPoint("BOTTOMRIGHT", -12, 8)
 

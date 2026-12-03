@@ -99,7 +99,7 @@ function addon.Backpack:Init()
 
 	local function layoutCallback(layoutName)
 		-- AceDB takes care of layout table duplication
-		local layout = C.db.profile.backpack.layouts[layoutName]
+		local layout = C.db.profile.layouts[layoutName].backpack
 
 		addon.Backpack:UpdateFading()
 	end
@@ -124,13 +124,13 @@ function addon.Backpack:Init()
 			hidden = function()
 				return not C.db.global.settings.backpack.fade
 			end,
-			default = D.profile.backpack.layouts["*"].fade.enabled,
+			default = D.profile.layouts["*"].backpack.fade.enabled,
 			get = function(layoutName)
-				return C.db.profile.backpack.layouts[layoutName].fade.enabled
+				return C.db.profile.layouts[layoutName].backpack.fade.enabled
 			end,
 			set = function(layoutName, value)
-				if C.db.profile.backpack.layouts[layoutName].fade.enabled ~= value then
-					C.db.profile.backpack.layouts[layoutName].fade.enabled = value
+				if C.db.profile.layouts[layoutName].backpack.fade.enabled ~= value then
+					C.db.profile.layouts[layoutName].backpack.fade.enabled = value
 
 					addon.Backpack:UpdateFading()
 				end
@@ -144,15 +144,15 @@ function addon.Backpack:Init()
 				return not C.db.global.settings.backpack.fade
 			end,
 			disabled = function(layoutName)
-				return not C.db.profile.backpack.layouts[layoutName].fade.enabled
+				return not C.db.profile.layouts[layoutName].backpack.fade.enabled
 			end,
-			default = D.profile.backpack.layouts["*"].fade.combat,
+			default = D.profile.layouts["*"].backpack.fade.combat,
 			get = function(layoutName)
-				return C.db.profile.backpack.layouts[layoutName].fade.combat
+				return C.db.profile.layouts[layoutName].backpack.fade.combat
 			end,
 			set = function(layoutName, value)
-				if C.db.profile.backpack.layouts[layoutName].fade.combat ~= value then
-					C.db.profile.backpack.layouts[layoutName].fade.combat = value
+				if C.db.profile.layouts[layoutName].backpack.fade.combat ~= value then
+					C.db.profile.layouts[layoutName].backpack.fade.combat = value
 
 					addon.Backpack:UpdateFading()
 				end
@@ -166,15 +166,15 @@ function addon.Backpack:Init()
 				return not C.db.global.settings.backpack.fade
 			end,
 			disabled = function(layoutName)
-				return not C.db.profile.backpack.layouts[layoutName].fade.enabled
+				return not C.db.profile.layouts[layoutName].backpack.fade.enabled
 			end,
-			default = D.profile.backpack.layouts["*"].fade.target,
+			default = D.profile.layouts["*"].backpack.fade.target,
 			get = function(layoutName)
-				return C.db.profile.backpack.layouts[layoutName].fade.target
+				return C.db.profile.layouts[layoutName].backpack.fade.target
 			end,
 			set = function(layoutName, value)
-				if C.db.profile.backpack.layouts[layoutName].fade.target ~= value then
-					C.db.profile.backpack.layouts[layoutName].fade.target = value
+				if C.db.profile.layouts[layoutName].backpack.fade.target ~= value then
+					C.db.profile.layouts[layoutName].backpack.fade.target = value
 
 					addon.Backpack:UpdateFading()
 				end
@@ -187,15 +187,15 @@ function addon.Backpack:Init()
 				return not C.db.global.settings.backpack.fade
 			end,
 			disabled = function(layoutName)
-				return not C.db.profile.backpack.layouts[layoutName].fade.enabled
+				return not C.db.profile.layouts[layoutName].backpack.fade.enabled
 			end,
-			default = D.profile.backpack.layouts["*"].fade.min_alpha,
+			default = D.profile.layouts["*"].backpack.fade.min_alpha,
 			get = function(layoutName)
-				return C.db.profile.backpack.layouts[layoutName].fade.min_alpha
+				return C.db.profile.layouts[layoutName].backpack.fade.min_alpha
 			end,
 			set = function(layoutName, value)
-				if C.db.profile.backpack.layouts[layoutName].fade.min_alpha ~= value then
-					C.db.profile.backpack.layouts[layoutName].fade.min_alpha = value
+				if C.db.profile.layouts[layoutName].backpack.fade.min_alpha ~= value then
+					C.db.profile.layouts[layoutName].backpack.fade.min_alpha = value
 
 					addon.Backpack:UpdateFading()
 				end
@@ -227,7 +227,7 @@ function addon.Backpack:Init()
 end
 
 function addon.Backpack:UpdateFading()
-	local config = addon:GetBackpackLayout()
+	local config = addon:GetBackpackConfig()
 	if config.fade.enabled then
 		if config.fade.combat then
 			addon.Fader:WatchCombat(BagsBar, config.fade.min_alpha)

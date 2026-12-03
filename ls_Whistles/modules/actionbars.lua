@@ -354,7 +354,7 @@ function addon.ActionBars:Init()
 
 	local function layoutCallback(layoutName)
 		-- AceDB takes care of layout table duplication
-		local layout = C.db.profile.actionbars.layouts[layoutName]
+		local layout = C.db.profile.layouts[layoutName].actionbars
 
 		for name in next, BARS do
 			-- same as above
@@ -393,13 +393,13 @@ function addon.ActionBars:Init()
 					hidden = function()
 						return not C.db.global.settings.MainActionBar.textures
 					end,
-					default = D.profile.actionbars.layouts["*"].MainActionBar.textures.left_cap,
+					default = D.profile.layouts["*"].actionbars.MainActionBar.textures.left_cap,
 					get = function(layoutName)
-						return C.db.profile.actionbars.layouts[layoutName].MainActionBar.textures.left_cap
+						return C.db.profile.layouts[layoutName].actionbars.MainActionBar.textures.left_cap
 					end,
 					set = function(layoutName, value)
-						if C.db.profile.actionbars.layouts[layoutName].MainActionBar.textures.left_cap ~= value then
-							C.db.profile.actionbars.layouts[layoutName].MainActionBar.textures.left_cap = value
+						if C.db.profile.layouts[layoutName].actionbars.MainActionBar.textures.left_cap ~= value then
+							C.db.profile.layouts[layoutName].actionbars.MainActionBar.textures.left_cap = value
 
 							addon.ActionBars:UpdateEndCaps()
 						end
@@ -433,13 +433,13 @@ function addon.ActionBars:Init()
 					hidden = function()
 						return not C.db.global.settings.MainActionBar.textures
 					end,
-					default = D.profile.actionbars.layouts["*"].MainActionBar.textures.right_cap,
+					default = D.profile.layouts["*"].actionbars.MainActionBar.textures.right_cap,
 					get = function(layoutName)
-						return C.db.profile.actionbars.layouts[layoutName].MainActionBar.textures.right_cap
+						return C.db.profile.layouts[layoutName].actionbars.MainActionBar.textures.right_cap
 					end,
 					set = function(layoutName, value)
-						if C.db.profile.actionbars.layouts[layoutName].MainActionBar.textures.right_cap ~= value then
-							C.db.profile.actionbars.layouts[layoutName].MainActionBar.textures.right_cap = value
+						if C.db.profile.layouts[layoutName].actionbars.MainActionBar.textures.right_cap ~= value then
+							C.db.profile.layouts[layoutName].actionbars.MainActionBar.textures.right_cap = value
 
 							addon.ActionBars:UpdateEndCaps()
 						end
@@ -499,13 +499,13 @@ function addon.ActionBars:Init()
 					hidden = function()
 						return not C.db.global.settings[barName].text
 					end,
-					default = D.profile.actionbars.layouts["*"]["**"].hotkey,
+					default = D.profile.layouts["*"].actionbars["**"].hotkey,
 					get = function(layoutName)
-						return C.db.profile.actionbars.layouts[layoutName][barName].hotkey
+						return C.db.profile.layouts[layoutName].actionbars[barName].hotkey
 					end,
 					set = function(layoutName, value)
-						if C.db.profile.actionbars.layouts[layoutName][barName].hotkey ~= value then
-							C.db.profile.actionbars.layouts[layoutName][barName].hotkey = value
+						if C.db.profile.layouts[layoutName].actionbars[barName].hotkey ~= value then
+							C.db.profile.layouts[layoutName].actionbars[barName].hotkey = value
 
 							addon.ActionBars:UpdateHotkey(barName)
 						end
@@ -521,13 +521,13 @@ function addon.ActionBars:Init()
 						hidden = function()
 							return not C.db.global.settings[barName].text
 						end,
-						default = D.profile.actionbars.layouts["*"]["**"].hotkey,
+						default = D.profile.layouts["*"].actionbars["**"].hotkey,
 						get = function(layoutName)
-							return C.db.profile.actionbars.layouts[layoutName][barName].macro
+							return C.db.profile.layouts[layoutName].actionbars[barName].macro
 						end,
 						set = function(layoutName, value)
-							if C.db.profile.actionbars.layouts[layoutName][barName].macro ~= value then
-								C.db.profile.actionbars.layouts[layoutName][barName].macro = value
+							if C.db.profile.layouts[layoutName].actionbars[barName].macro ~= value then
+								C.db.profile.layouts[layoutName].actionbars[barName].macro = value
 
 								addon.ActionBars:UpdateMacro(barName)
 							end
@@ -568,13 +568,13 @@ function addon.ActionBars:Init()
 				hidden = function()
 					return not C.db.global.settings[barName].fade
 				end,
-				default = D.profile.actionbars.layouts["*"]["**"].fade.enabled,
+				default = D.profile.layouts["*"].actionbars["**"].fade.enabled,
 				get = function(layoutName)
-					return C.db.profile.actionbars.layouts[layoutName][barName].fade.enabled
+					return C.db.profile.layouts[layoutName].actionbars[barName].fade.enabled
 				end,
 				set = function(layoutName, value)
-					if C.db.profile.actionbars.layouts[layoutName][barName].fade.enabled ~= value then
-						C.db.profile.actionbars.layouts[layoutName][barName].fade.enabled = value
+					if C.db.profile.layouts[layoutName].actionbars[barName].fade.enabled ~= value then
+						C.db.profile.layouts[layoutName].actionbars[barName].fade.enabled = value
 
 						addon.ActionBars:UpdateFading(barName)
 					end
@@ -588,15 +588,15 @@ function addon.ActionBars:Init()
 					return not C.db.global.settings[barName].fade
 				end,
 				disabled = function(layoutName)
-					return not C.db.profile.actionbars.layouts[layoutName][barName].fade.enabled
+					return not C.db.profile.layouts[layoutName].actionbars[barName].fade.enabled
 				end,
-				default = D.profile.actionbars.layouts["*"]["**"].fade.combat,
+				default = D.profile.layouts["*"].actionbars["**"].fade.combat,
 				get = function(layoutName)
-					return C.db.profile.actionbars.layouts[layoutName][barName].fade.combat
+					return C.db.profile.layouts[layoutName].actionbars[barName].fade.combat
 				end,
 				set = function(layoutName, value)
-					if C.db.profile.actionbars.layouts[layoutName][barName].fade.combat ~= value then
-						C.db.profile.actionbars.layouts[layoutName][barName].fade.combat = value
+					if C.db.profile.layouts[layoutName].actionbars[barName].fade.combat ~= value then
+						C.db.profile.layouts[layoutName].actionbars[barName].fade.combat = value
 
 						addon.ActionBars:UpdateFading(barName)
 					end
@@ -610,15 +610,15 @@ function addon.ActionBars:Init()
 					return not C.db.global.settings[barName].fade
 				end,
 				disabled = function(layoutName)
-					return not C.db.profile.actionbars.layouts[layoutName][barName].fade.enabled
+					return not C.db.profile.layouts[layoutName].actionbars[barName].fade.enabled
 				end,
-				default = D.profile.actionbars.layouts["*"]["**"].fade.target,
+				default = D.profile.layouts["*"].actionbars["**"].fade.target,
 				get = function(layoutName)
-					return C.db.profile.actionbars.layouts[layoutName][barName].fade.target
+					return C.db.profile.layouts[layoutName].actionbars[barName].fade.target
 				end,
 				set = function(layoutName, value)
-					if C.db.profile.actionbars.layouts[layoutName][barName].fade.target ~= value then
-						C.db.profile.actionbars.layouts[layoutName][barName].fade.target = value
+					if C.db.profile.layouts[layoutName].actionbars[barName].fade.target ~= value then
+						C.db.profile.layouts[layoutName].actionbars[barName].fade.target = value
 
 						addon.ActionBars:UpdateFading(barName)
 					end
@@ -631,15 +631,15 @@ function addon.ActionBars:Init()
 					return not C.db.global.settings[barName].fade
 				end,
 				disabled = function(layoutName)
-					return not C.db.profile.actionbars.layouts[layoutName][barName].fade.enabled
+					return not C.db.profile.layouts[layoutName].actionbars[barName].fade.enabled
 				end,
-				default = D.profile.actionbars.layouts["*"]["**"].fade.min_alpha,
+				default = D.profile.layouts["*"].actionbars["**"].fade.min_alpha,
 				get = function(layoutName)
-					return C.db.profile.actionbars.layouts[layoutName][barName].fade.min_alpha
+					return C.db.profile.layouts[layoutName].actionbars[barName].fade.min_alpha
 				end,
 				set = function(layoutName, value)
-					if C.db.profile.actionbars.layouts[layoutName][barName].fade.min_alpha ~= value then
-						C.db.profile.actionbars.layouts[layoutName][barName].fade.min_alpha = value
+					if C.db.profile.layouts[layoutName].actionbars[barName].fade.min_alpha ~= value then
+						C.db.profile.layouts[layoutName].actionbars[barName].fade.min_alpha = value
 
 						addon.ActionBars:UpdateFading(barName)
 					end
@@ -672,13 +672,13 @@ function addon.ActionBars:Init()
 		{
 			name = _G.TEXTURES_SUBHEADER,
 			kind = LEM.SettingType.Checkbox,
-			default = D.profile.actionbars.layouts["*"].ExtraAbilityContainer.textures,
+			default = D.profile.layouts["*"].actionbars.ExtraAbilityContainer.textures,
 			get = function(layoutName)
-				return C.db.profile.actionbars.layouts[layoutName].ExtraAbilityContainer.textures
+				return C.db.profile.layouts[layoutName].actionbars.ExtraAbilityContainer.textures
 			end,
 			set = function(layoutName, value)
-				if C.db.profile.actionbars.layouts[layoutName].ExtraAbilityContainer.textures ~= value then
-					C.db.profile.actionbars.layouts[layoutName].ExtraAbilityContainer.textures = value
+				if C.db.profile.layouts[layoutName].actionbars.ExtraAbilityContainer.textures ~= value then
+					C.db.profile.layouts[layoutName].actionbars.ExtraAbilityContainer.textures = value
 
 					addon.ActionBars:UpdateArt("ExtraAbilityContainer")
 				end
@@ -697,13 +697,13 @@ function addon.ActionBars:Init()
 			hidden = function()
 				return not C.db.global.settings.ExtraAbilityContainer.text
 			end,
-			default = D.profile.actionbars.layouts["*"]["**"].hotkey,
+			default = D.profile.layouts["*"].actionbars["**"].hotkey,
 			get = function(layoutName)
-				return C.db.profile.actionbars.layouts[layoutName].ExtraAbilityContainer.hotkey
+				return C.db.profile.layouts[layoutName].actionbars.ExtraAbilityContainer.hotkey
 			end,
 			set = function(layoutName, value)
-				if C.db.profile.actionbars.layouts[layoutName].ExtraAbilityContainer.hotkey ~= value then
-					C.db.profile.actionbars.layouts[layoutName].ExtraAbilityContainer.hotkey = value
+				if C.db.profile.layouts[layoutName].actionbars.ExtraAbilityContainer.hotkey ~= value then
+					C.db.profile.layouts[layoutName].actionbars.ExtraAbilityContainer.hotkey = value
 
 					addon.ActionBars:UpdateHotkey("ExtraAbilityContainer")
 				end
@@ -736,13 +736,13 @@ function addon.ActionBars:Init()
 			hidden = function()
 				return not C.db.global.settings.ExtraAbilityContainer.fade
 			end,
-			default = D.profile.actionbars.layouts["*"]["**"].fade.enabled,
+			default = D.profile.layouts["*"].actionbars["**"].fade.enabled,
 			get = function(layoutName)
-				return C.db.profile.actionbars.layouts[layoutName].ExtraAbilityContainer.fade.enabled
+				return C.db.profile.layouts[layoutName].actionbars.ExtraAbilityContainer.fade.enabled
 			end,
 			set = function(layoutName, value)
-				if C.db.profile.actionbars.layouts[layoutName].ExtraAbilityContainer.fade.enabled ~= value then
-					C.db.profile.actionbars.layouts[layoutName].ExtraAbilityContainer.fade.enabled = value
+				if C.db.profile.layouts[layoutName].actionbars.ExtraAbilityContainer.fade.enabled ~= value then
+					C.db.profile.layouts[layoutName].actionbars.ExtraAbilityContainer.fade.enabled = value
 
 					addon.ActionBars:UpdateFading("ExtraAbilityContainer")
 				end
@@ -753,18 +753,18 @@ function addon.ActionBars:Init()
 			desc = L["FADING_COMBAT_DESC"],
 			kind = LEM.SettingType.Checkbox,
 			disabled = function(layoutName)
-				return not C.db.profile.actionbars.layouts[layoutName].ExtraAbilityContainer.fade.enabled
+				return not C.db.profile.layouts[layoutName].actionbars.ExtraAbilityContainer.fade.enabled
 			end,
 			hidden = function()
 				return not C.db.global.settings.ExtraAbilityContainer.fade
 			end,
-			default = D.profile.actionbars.layouts["*"]["**"].fade.combat,
+			default = D.profile.layouts["*"].actionbars["**"].fade.combat,
 			get = function(layoutName)
-				return C.db.profile.actionbars.layouts[layoutName].ExtraAbilityContainer.fade.combat
+				return C.db.profile.layouts[layoutName].actionbars.ExtraAbilityContainer.fade.combat
 			end,
 			set = function(layoutName, value)
-				if C.db.profile.actionbars.layouts[layoutName].ExtraAbilityContainer.fade.combat ~= value then
-					C.db.profile.actionbars.layouts[layoutName].ExtraAbilityContainer.fade.combat = value
+				if C.db.profile.layouts[layoutName].actionbars.ExtraAbilityContainer.fade.combat ~= value then
+					C.db.profile.layouts[layoutName].actionbars.ExtraAbilityContainer.fade.combat = value
 
 					addon.ActionBars:UpdateFading("ExtraAbilityContainer")
 				end
@@ -775,18 +775,18 @@ function addon.ActionBars:Init()
 			desc = L["FADING_TARGET_DESC"],
 			kind = LEM.SettingType.Checkbox,
 			disabled = function(layoutName)
-				return not C.db.profile.actionbars.layouts[layoutName].ExtraAbilityContainer.fade.enabled
+				return not C.db.profile.layouts[layoutName].actionbars.ExtraAbilityContainer.fade.enabled
 			end,
 			hidden = function()
 				return not C.db.global.settings.ExtraAbilityContainer.fade
 			end,
-			default = D.profile.actionbars.layouts["*"]["**"].fade.target,
+			default = D.profile.layouts["*"].actionbars["**"].fade.target,
 			get = function(layoutName)
-				return C.db.profile.actionbars.layouts[layoutName].ExtraAbilityContainer.fade.target
+				return C.db.profile.layouts[layoutName].actionbars.ExtraAbilityContainer.fade.target
 			end,
 			set = function(layoutName, value)
-				if C.db.profile.actionbars.layouts[layoutName].ExtraAbilityContainer.fade.target ~= value then
-					C.db.profile.actionbars.layouts[layoutName].ExtraAbilityContainer.fade.target = value
+				if C.db.profile.layouts[layoutName].actionbars.ExtraAbilityContainer.fade.target ~= value then
+					C.db.profile.layouts[layoutName].actionbars.ExtraAbilityContainer.fade.target = value
 
 					addon.ActionBars:UpdateFading("ExtraAbilityContainer")
 				end
@@ -796,18 +796,18 @@ function addon.ActionBars:Init()
 			name = L["MIN_ALPHA"],
 			kind = LEM.SettingType.Slider,
 			disabled = function(layoutName)
-				return not C.db.profile.actionbars.layouts[layoutName].ExtraAbilityContainer.fade.enabled
+				return not C.db.profile.layouts[layoutName].actionbars.ExtraAbilityContainer.fade.enabled
 			end,
 			hidden = function()
 				return not C.db.global.settings.ExtraAbilityContainer.fade
 			end,
-			default = D.profile.actionbars.layouts["*"]["**"].fade.min_alpha,
+			default = D.profile.layouts["*"].actionbars["**"].fade.min_alpha,
 			get = function(layoutName)
-				return C.db.profile.actionbars.layouts[layoutName].ExtraAbilityContainer.fade.min_alpha
+				return C.db.profile.layouts[layoutName].actionbars.ExtraAbilityContainer.fade.min_alpha
 			end,
 			set = function(layoutName, value)
-				if C.db.profile.actionbars.layouts[layoutName].ExtraAbilityContainer.fade.min_alpha ~= value then
-					C.db.profile.actionbars.layouts[layoutName].ExtraAbilityContainer.fade.min_alpha = value
+				if C.db.profile.layouts[layoutName].actionbars.ExtraAbilityContainer.fade.min_alpha ~= value then
+					C.db.profile.layouts[layoutName].actionbars.ExtraAbilityContainer.fade.min_alpha = value
 
 					addon.ActionBars:UpdateFading("ExtraAbilityContainer")
 				end

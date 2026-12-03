@@ -978,7 +978,7 @@ function addon.MicroMenu:Init()
 
 	local function layoutCallback(layoutName)
 		-- AceDB takes care of layout table duplication
-		local layout = C.db.profile.micro_menu.layouts[layoutName]
+		local layout = C.db.profile.layouts[layoutName].micro_menu
 
 		addon.MicroMenu:UpdateFading()
 	end
@@ -1003,13 +1003,13 @@ function addon.MicroMenu:Init()
 			hidden = function()
 				return not C.db.global.settings.micro_menu.fade
 			end,
-			default = D.profile.micro_menu.layouts["*"].fade.enabled,
+			default = D.profile.layouts["*"].micro_menu.fade.enabled,
 			get = function(layoutName)
-				return C.db.profile.micro_menu.layouts[layoutName].fade.enabled
+				return C.db.profile.layouts[layoutName].micro_menu.fade.enabled
 			end,
 			set = function(layoutName, value)
-				if C.db.profile.micro_menu.layouts[layoutName].fade.enabled ~= value then
-					C.db.profile.micro_menu.layouts[layoutName].fade.enabled = value
+				if C.db.profile.layouts[layoutName].micro_menu.fade.enabled ~= value then
+					C.db.profile.layouts[layoutName].micro_menu.fade.enabled = value
 
 					addon.MicroMenu:UpdateFading()
 				end
@@ -1023,15 +1023,15 @@ function addon.MicroMenu:Init()
 				return not C.db.global.settings.micro_menu.fade
 			end,
 			disabled = function(layoutName)
-				return not C.db.profile.micro_menu.layouts[layoutName].fade.enabled
+				return not C.db.profile.layouts[layoutName].micro_menu.fade.enabled
 			end,
-			default = D.profile.micro_menu.layouts["*"].fade.combat,
+			default = D.profile.layouts["*"].micro_menu.fade.combat,
 			get = function(layoutName)
-				return C.db.profile.micro_menu.layouts[layoutName].fade.combat
+				return C.db.profile.layouts[layoutName].micro_menu.fade.combat
 			end,
 			set = function(layoutName, value)
-				if C.db.profile.micro_menu.layouts[layoutName].fade.combat ~= value then
-					C.db.profile.micro_menu.layouts[layoutName].fade.combat = value
+				if C.db.profile.layouts[layoutName].micro_menu.fade.combat ~= value then
+					C.db.profile.layouts[layoutName].micro_menu.fade.combat = value
 
 					addon.MicroMenu:UpdateFading()
 				end
@@ -1045,15 +1045,15 @@ function addon.MicroMenu:Init()
 				return not C.db.global.settings.micro_menu.fade
 			end,
 			disabled = function(layoutName)
-				return not C.db.profile.micro_menu.layouts[layoutName].fade.enabled
+				return not C.db.profile.layouts[layoutName].micro_menu.fade.enabled
 			end,
-			default = D.profile.micro_menu.layouts["*"].fade.target,
+			default = D.profile.layouts["*"].micro_menu.fade.target,
 			get = function(layoutName)
-				return C.db.profile.micro_menu.layouts[layoutName].fade.target
+				return C.db.profile.layouts[layoutName].micro_menu.fade.target
 			end,
 			set = function(layoutName, value)
-				if C.db.profile.micro_menu.layouts[layoutName].fade.target ~= value then
-					C.db.profile.micro_menu.layouts[layoutName].fade.target = value
+				if C.db.profile.layouts[layoutName].micro_menu.fade.target ~= value then
+					C.db.profile.layouts[layoutName].micro_menu.fade.target = value
 
 					addon.MicroMenu:UpdateFading()
 				end
@@ -1066,15 +1066,15 @@ function addon.MicroMenu:Init()
 				return not C.db.global.settings.micro_menu.fade
 			end,
 			disabled = function(layoutName)
-				return not C.db.profile.micro_menu.layouts[layoutName].fade.enabled
+				return not C.db.profile.layouts[layoutName].micro_menu.fade.enabled
 			end,
-			default = D.profile.micro_menu.layouts["*"].fade.min_alpha,
+			default = D.profile.layouts["*"].micro_menu.fade.min_alpha,
 			get = function(layoutName)
-				return C.db.profile.micro_menu.layouts[layoutName].fade.min_alpha
+				return C.db.profile.layouts[layoutName].micro_menu.fade.min_alpha
 			end,
 			set = function(layoutName, value)
-				if C.db.profile.micro_menu.layouts[layoutName].fade.min_alpha ~= value then
-					C.db.profile.micro_menu.layouts[layoutName].fade.min_alpha = value
+				if C.db.profile.layouts[layoutName].micro_menu.fade.min_alpha ~= value then
+					C.db.profile.layouts[layoutName].micro_menu.fade.min_alpha = value
 
 					addon.MicroMenu:UpdateFading()
 				end
@@ -1117,7 +1117,7 @@ function addon.MicroMenu:UpdateButton(id)
 end
 
 function addon.MicroMenu:UpdateFading()
-	local config = addon:GetMicroMenuLayout()
+	local config = addon:GetMicroMenuConfig()
 	if config.fade.enabled then
 		if config.fade.combat then
 			addon.Fader:WatchCombat(MicroMenu, config.fade.min_alpha)
