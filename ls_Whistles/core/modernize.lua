@@ -86,5 +86,30 @@ function addon:Modernize(data, name, key)
 
 			data.version = 12010702
 		end
+
+		-- ->120107.03
+		if data.version < 12010703 then
+			if addon.GAMEVERSION.Forever then
+				data.character_frame = nil
+				data.inspect_frame = nil
+				data.journey_frame = nil
+				data.suggest_frame = nil
+				data.widget_containers = nil
+
+				if data.micro_menu and data.micro_menu.buttons then
+					data.micro_menu.buttons.quest = nil
+					data.micro_menu.buttons.lfd = nil
+					data.micro_menu.buttons.ej = nil
+				end
+
+				if data.layouts then
+					for _, layout in next, data.layouts do
+						layout.widget_containers = nil
+					end
+				end
+			end
+
+			data.version = 12010703
+		end
 	end
 end

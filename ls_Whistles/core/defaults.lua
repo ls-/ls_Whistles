@@ -262,6 +262,7 @@ if addon.GAMEVERSION.Forever then
 
 	D.profile.micro_menu.buttons.quest = nil
 	D.profile.micro_menu.buttons.lfd = nil
+	D.profile.micro_menu.buttons.ej = nil
 
 	D.profile.layouts["*"].widget_containers = nil
 
