@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Version 120107.03
+
+- [Forever] Fixed an issue where disabled micro menu features still tried to load.
+
 ## Version 120107.02
 
 - Added support for WoW Forever.
