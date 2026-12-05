@@ -402,7 +402,8 @@ do
 	function char_button_proto:Update()
 		button_proto.Update(self)
 
-		if C.db.profile.micro_menu.buttons.character.tooltip then
+		local config = C.db.profile.micro_menu.buttons.character
+		if config and config.tooltip then
 			self:SetScript("OnEnter", self.OnEnterOverride)
 		else
 			self:SetScript("OnEnter", button_proto.OnEnterOverride)
@@ -454,7 +455,8 @@ do
 	function quest_button_proto:Update()
 		button_proto.Update(self)
 
-		if C.db.profile.micro_menu.buttons.quest.tooltip then
+		local config = C.db.profile.micro_menu.buttons.quest
+		if config and config.tooltip then
 			self:SetScript("OnEnter", self.OnEnterOverride)
 		else
 			self:SetScript("OnEnter", button_proto.OnEnterOverride)
@@ -567,7 +569,8 @@ do
 	function lfd_button_proto:Update()
 		button_proto.Update(self)
 
-		if C.db.profile.micro_menu.buttons.lfd.tooltip then
+		local config = C.db.profile.micro_menu.buttons.lfd
+		if config and config.tooltip then
 			self:SetScript("OnEnter", self.OnEnterOverride)
 		else
 			self:SetScript("OnEnter", button_proto.OnEnterOverride)
@@ -575,7 +578,8 @@ do
 
 		if not self.Ticker then
 			self.Ticker = C_Timer.NewTicker(15, function()
-				if C.db.profile.micro_menu.buttons.lfd.tooltip then
+				local config = C.db.profile.micro_menu.buttons.lfd
+				if config and config.tooltip then
 					RequestLFDPlayerLockInfo()
 					RequestLFDPartyLockInfo()
 				end
@@ -593,7 +597,8 @@ do
 		t_wipe(cta.damager)
 		cta.total = 0
 
-		if C.db.profile.micro_menu.buttons.lfd.tooltip then
+		local config = C.db.profile.micro_menu.buttons.lfd
+		if config and config.tooltip then
 			-- dungeons
 			for i = 1, GetNumRandomDungeons() do
 				updateCTARewards(GetLFGRandomDungeonInfo(i))
@@ -671,86 +676,88 @@ do
 
 	function ej_button_proto:OnEventHook(event)
 		if event == "UPDATE_INSTANCE_INFO" then
-			local savedInstances = GetNumSavedInstances()
-			local savedWorldBosses = GetNumSavedWorldBosses()
+			t_wipe(lockouts)
+			t_wipe(instanceNames)
+			t_wipe(instanceResets)
 
-			if savedInstances + savedWorldBosses > 0 then
-				t_wipe(lockouts)
-				t_wipe(instanceNames)
-				t_wipe(instanceResets)
+			local config = C.db.profile.micro_menu.buttons.ej
+			if config and config.tooltip then
+				local savedInstances = GetNumSavedInstances()
+				local savedWorldBosses = GetNumSavedWorldBosses()
+				if savedInstances + savedWorldBosses > 0 then
+					for i = 1, savedInstances + savedWorldBosses do
+						if i <= savedInstances then
+							local instanceName, _, instanceReset, difficultyID, _, _, _, _, _, difficultyName, numEncounters, encounterProgress = GetSavedInstanceInfo(i)
+							if instanceReset > 0 then
+								if not lockouts[instanceReset] then
+									lockouts[instanceReset] = {}
 
-				for i = 1, savedInstances + savedWorldBosses do
-					if i <= savedInstances then
-						local instanceName, _, instanceReset, difficultyID, _, _, _, _, _, difficultyName, numEncounters, encounterProgress = GetSavedInstanceInfo(i)
-						if instanceReset > 0 then
-							if not lockouts[instanceReset] then
-								lockouts[instanceReset] = {}
-
-								t_insert(instanceResets, instanceReset)
-							end
-
-							if not lockouts[instanceReset][instanceName] then
-								lockouts[instanceReset][instanceName] = {}
-
-								-- the same instance can have multiple resets because heroics reset daily, but mythics reset weekly
-								if not instanceNames[instanceName] then
-
-									instanceNames[instanceName] = true
-									t_insert(instanceNames, instanceName)
+									t_insert(instanceResets, instanceReset)
 								end
-							end
 
-							t_insert(lockouts[instanceReset][instanceName], {
-								difficultyID,
-								difficultyName,
-								encounterProgress .. " / " .. numEncounters,
-								encounterProgress == numEncounters and C.db.global.colors.red or C.db.global.colors.green,
-							})
-						end
-					else
-						local instanceName, _, instanceReset = GetSavedWorldBossInfo(i - savedInstances)
-						if instanceReset > 0 then
-							-- there's some desync between instance and WB reset timers, sometimes it can be as bad as 600s
-							for _, reset in next, instanceResets do
-								if m_abs(reset - instanceReset) <= 600 then
-									instanceReset = reset
+								if not lockouts[instanceReset][instanceName] then
+									lockouts[instanceReset][instanceName] = {}
 
-									break
+									-- the same instance can have multiple resets because heroics reset daily, but mythics reset weekly
+									if not instanceNames[instanceName] then
+
+										instanceNames[instanceName] = true
+										t_insert(instanceNames, instanceName)
+									end
 								end
+
+								t_insert(lockouts[instanceReset][instanceName], {
+									difficultyID,
+									difficultyName,
+									encounterProgress .. " / " .. numEncounters,
+									encounterProgress == numEncounters and C.db.global.colors.red or C.db.global.colors.green,
+								})
 							end
+						else
+							local instanceName, _, instanceReset = GetSavedWorldBossInfo(i - savedInstances)
+							if instanceReset > 0 then
+								-- there's some desync between instance and WB reset timers, sometimes it can be as bad as 600s
+								for _, reset in next, instanceResets do
+									if m_abs(reset - instanceReset) <= 600 then
+										instanceReset = reset
 
-							if not lockouts[instanceReset] then
-								lockouts[instanceReset] = {}
-
-								t_insert(instanceResets, instanceReset)
-							end
-
-							if not lockouts[instanceReset][instanceName] then
-								lockouts[instanceReset][instanceName] = {}
-
-								if not instanceNames[instanceName] then
-
-									instanceNames[instanceName] = true
-									t_insert(instanceNames, instanceName)
+										break
+									end
 								end
-							end
 
-							t_insert(lockouts[instanceReset][instanceName], {
-								WORLD_BOSS_ID,
-								WORLD_BOSS,
-								WORLD_BOSS_PROGRESS,
-								C.db.global.colors.red,
-							})
+								if not lockouts[instanceReset] then
+									lockouts[instanceReset] = {}
+
+									t_insert(instanceResets, instanceReset)
+								end
+
+								if not lockouts[instanceReset][instanceName] then
+									lockouts[instanceReset][instanceName] = {}
+
+									if not instanceNames[instanceName] then
+
+										instanceNames[instanceName] = true
+										t_insert(instanceNames, instanceName)
+									end
+								end
+
+								t_insert(lockouts[instanceReset][instanceName], {
+									WORLD_BOSS_ID,
+									WORLD_BOSS,
+									WORLD_BOSS_PROGRESS,
+									C.db.global.colors.red,
+								})
+							end
 						end
 					end
+
+					t_sort(instanceNames)
+					t_sort(instanceResets)
 				end
 
-				t_sort(instanceNames)
-				t_sort(instanceResets)
-			end
-
-			if GameTooltip:IsOwned(self) then
-				self:GetScript("OnEnter")(self)
+				if GameTooltip:IsOwned(self) then
+					self:GetScript("OnEnter")(self)
+				end
 			end
 		end
 	end
@@ -762,7 +769,8 @@ do
 	function ej_button_proto:Update()
 		button_proto.Update(self)
 
-		if C.db.profile.micro_menu.buttons.ej.tooltip then
+		local config = C.db.profile.micro_menu.buttons.ej
+		if config and config.tooltip then
 			self:SetScript("OnEnter", self.OnEnterOverride)
 		else
 			self:SetScript("OnEnter", button_proto.OnEnterOverride)
@@ -892,7 +900,8 @@ do
 	function main_button_proto:Update()
 		button_proto.Update(self)
 
-		if C.db.profile.micro_menu.buttons.main.tooltip then
+		local config = C.db.profile.micro_menu.buttons.main
+		if config and config.tooltip then
 			self:SetScript("OnEnter", self.OnEnterOverride)
 		else
 			self:SetScript("OnEnter", button_proto.OnEnterOverride)

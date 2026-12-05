@@ -1096,6 +1096,7 @@ do
 		if addon.GAMEVERSION.Forever then
 			C.options.args.micro_menu.args.tooltips.args.quest = nil
 			C.options.args.micro_menu.args.tooltips.args.lfd = nil
+			C.options.args.micro_menu.args.tooltips.args.ej = nil
 			C.options.args.widget_containers = nil
 			C.options.args.adventure_guide = nil
 			C.options.args.character_frame = nil
