@@ -1,6 +1,6 @@
 ## Interface: 16001, 120107
 ## Author: lightspark
-## Version: 120107.02
+## Version: 120107.03
 ## Title: LS: |cff1ca9c9Whistles|r
 ## Notes: Where are the bells tho?
 ## IconTexture: Interface\AddOns\ls_Whistles\assets\logo-64
