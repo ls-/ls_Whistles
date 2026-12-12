@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Version 120107.04
+
+### Menu
+
+- [Forever] Added a set of character micro button textures to match the rest.
+
 ## Version 120107.03
 
 - [Forever] Fixed an issue where disabled micro menu features still tried to load.
