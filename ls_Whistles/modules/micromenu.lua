@@ -229,31 +229,47 @@ local function createButtonIndicator(button, indicator)
 end
 
 local function updateNormalTexture(button)
-	button:SetNormalTexture("Interface\\AddOns\\ls_Whistles\\assets\\micromenu-icons")
+	if addon.GAMEVERSION.Forever then
+		button:SetNormalTexture("Interface\\AddOns\\ls_Whistles\\assets\\micromenu-character-up.png")
+	else
+		button:SetNormalTexture("Interface\\AddOns\\ls_Whistles\\assets\\micromenu-icons")
 
-	local texture = button:GetNormalTexture()
-	texture:SetTexCoord(unpack(CLASS_ICONS[addon.PLAYER_CLASS][1]))
+		local texture = button:GetNormalTexture()
+		texture:SetTexCoord(unpack(CLASS_ICONS[addon.PLAYER_CLASS][1]))
+	end
 end
 
 local function updateHighlightTexture(button)
-	button:SetHighlightTexture("Interface\\AddOns\\ls_Whistles\\assets\\micromenu-icons", "BLEND")
+	if addon.GAMEVERSION.Forever then
+		button:SetHighlightTexture("Interface\\AddOns\\ls_Whistles\\assets\\micromenu-character-up-mouseover.png", "BLEND")
+	else
+		button:SetHighlightTexture("Interface\\AddOns\\ls_Whistles\\assets\\micromenu-icons", "BLEND")
 
-	local texture = button:GetHighlightTexture()
-	texture:SetTexCoord(unpack(CLASS_ICONS[addon.PLAYER_CLASS][2]))
+		local texture = button:GetHighlightTexture()
+		texture:SetTexCoord(unpack(CLASS_ICONS[addon.PLAYER_CLASS][2]))
+	end
 end
 
 local function updatePushedTexture(button)
-	button:SetPushedTexture("Interface\\AddOns\\ls_Whistles\\assets\\micromenu-icons")
+	if addon.GAMEVERSION.Forever then
+		button:SetPushedTexture("Interface\\AddOns\\ls_Whistles\\assets\\micromenu-character-down.png")
+	else
+		button:SetPushedTexture("Interface\\AddOns\\ls_Whistles\\assets\\micromenu-icons")
 
-	local texture = button:GetPushedTexture()
-	texture:SetTexCoord(unpack(CLASS_ICONS[addon.PLAYER_CLASS][3]))
+		local texture = button:GetPushedTexture()
+		texture:SetTexCoord(unpack(CLASS_ICONS[addon.PLAYER_CLASS][3]))
+	end
 end
 
 local function updateDisabledTexture(button)
-	button:SetDisabledTexture("Interface\\AddOns\\ls_Whistles\\assets\\micromenu-icons")
+	if addon.GAMEVERSION.Forever then
+		button:SetDisabledTexture("Interface\\AddOns\\ls_Whistles\\assets\\micromenu-character-disabled.png")
+	else
+		button:SetDisabledTexture("Interface\\AddOns\\ls_Whistles\\assets\\micromenu-icons")
 
-	local texture = button:GetDisabledTexture()
-	texture:SetTexCoord(unpack(CLASS_ICONS[addon.PLAYER_CLASS][4]))
+		local texture = button:GetDisabledTexture()
+		texture:SetTexCoord(unpack(CLASS_ICONS[addon.PLAYER_CLASS][4]))
+	end
 end
 
 local function setNormalHook(button)
@@ -263,11 +279,15 @@ local function setNormalHook(button)
 	end
 
 	if button.Portrait then
-		button:SetHighlightTexture("Interface\\AddOns\\ls_Whistles\\assets\\micromenu-icons", "BLEND")
+		if addon.GAMEVERSION.Forever then
+			button:SetHighlightTexture("Interface\\AddOns\\ls_Whistles\\assets\\micromenu-character-up-mouseover.png", "BLEND")
+		else
+			button:SetHighlightTexture("Interface\\AddOns\\ls_Whistles\\assets\\micromenu-icons", "BLEND")
 
-		local texture = button:GetHighlightTexture()
-		texture:SetTexCoord(unpack(CLASS_ICONS[addon.PLAYER_CLASS][2]))
-		texture:SetAlpha(1)
+			local texture = button:GetHighlightTexture()
+			texture:SetTexCoord(unpack(CLASS_ICONS[addon.PLAYER_CLASS][2]))
+			texture:SetAlpha(1)
+		end
 	end
 end
 
@@ -278,11 +298,18 @@ local function setPushedHook(button)
 	end
 
 	if button.Portrait then
-		button:SetHighlightTexture("Interface\\AddOns\\ls_Whistles\\assets\\micromenu-icons", "ADD")
+		if addon.GAMEVERSION.Forever then
+			button:SetHighlightTexture("Interface\\AddOns\\ls_Whistles\\assets\\micromenu-character-down-mouseover.png", "BLEND")
 
-		local texture = button:GetHighlightTexture()
-		texture:SetTexCoord(unpack(CLASS_ICONS[addon.PLAYER_CLASS][3]))
-		texture:SetAlpha(0.5)
+			local texture = button:GetHighlightTexture()
+			texture:SetAlpha(1)
+		else
+			button:SetHighlightTexture("Interface\\AddOns\\ls_Whistles\\assets\\micromenu-icons", "ADD")
+
+			local texture = button:GetHighlightTexture()
+			texture:SetTexCoord(unpack(CLASS_ICONS[addon.PLAYER_CLASS][3]))
+			texture:SetAlpha(0.5)
+		end
 	end
 end
 

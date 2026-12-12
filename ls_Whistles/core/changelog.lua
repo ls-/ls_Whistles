@@ -6,5 +6,7 @@ local _G = getfenv(0)
 
 -- Mine
 addon.CHANGELOG = [[
-- [Forever] Fixed an issue where disabled micro menu features still tried to load.
+### Menu
+
+- [Forever] Added a set of character micro button textures to match the rest.
 ]]
